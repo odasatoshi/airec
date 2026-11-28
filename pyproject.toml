@@ -1,0 +1,14 @@
+[project]
+name = "airec"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mlx-whisper>=0.4.3",
+    "numpy>=2.5.5",
+    "pyobjc-framework-avfoundation>=13.1",
+    "pyobjc-framework-coremedia>=13.1",
+    "pyobjc-framework-screencapturekit>=13.1",
+    "rumps>=0.4.0",
+]

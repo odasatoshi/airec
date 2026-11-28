@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+
+# Added by cargo
+
+/target
+
+# ビルド成果物
+airec.app/
+
+# 秘密情報・個人データ (公開リポジトリのため)
+.env*
+*.pem
+*.p12
+*.key
+*.cer
+config.json
+*.log
+.claude/settings.local.json
+
+# Whisper モデル (巨大)
+*.bin
+*.gguf
+
+# macOS
+.DS_Store

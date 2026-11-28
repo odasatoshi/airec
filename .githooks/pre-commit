@@ -1,0 +1,15 @@
+#!/bin/sh
+# 公開リポジトリ用: 秘密情報・個人情報・巨大ファイルのコミットを止める
+# 有効化: git config core.hooksPath .githooks   (誤検知時の回避: git commit --no-verify)
+fail=0
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  case "$f" in
+    *.pem|*.p12|*.key|*.cer|*.bin|*.gguf|.env*|*config.json|*.log) echo "✗ コミット禁止のファイル: $f"; fail=1 ;;
+  esac
+  [ "$(git cat-file -s ":$f")" -gt 5000000 ] && { echo "✗ 5MB 超のファイル: $f"; fail=1; }
+done
+if git diff --cached -U0 --diff-filter=ACM | grep '^+' | grep -nE \
+  'BEGIN [A-Z ]*PRIVATE KEY|(api[_-]?key|secret|token|passw(or)?d)["'\'' ]*[:=] *["'\''][^"'\'' ]{8,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|/Users/[a-z]|@gmail\.com'; then
+  echo "✗ 秘密情報・個人情報らしき文字列があります"; fail=1
+fi
+[ $fail = 0 ] || { echo "コミットを中止しました"; exit 1; }

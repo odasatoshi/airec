@@ -1,0 +1,6 @@
+[env]
+MACOSX_DEPLOYMENT_TARGET = "15.0"  # マイク取り込み(SCK)が macOS 15 以降
+
+# screencapturekit の Swift ブリッジが要求する libswiftCompatibility56 の場所 (CommandLineTools 環境)
+[target.aarch64-apple-darwin]
+rustflags = ["-L", "/Library/Developer/CommandLineTools/usr/lib/swift/macosx"]
