@@ -1,6 +1,9 @@
 #!/bin/sh
 # target/release/airec → airec.app (画面収録・マイク権限をアプリ単位で持たせるため)
 set -e
+# 配布物にビルド環境のパス(ユーザー名)を残さない。RUSTFLAGS は .cargo/config.toml の rustflags を上書きするので -L も再指定
+export RUSTFLAGS="-L /Library/Developer/CommandLineTools/usr/lib/swift/macosx --remap-path-prefix=$HOME=~"
+export CFLAGS="-ffile-prefix-map=$HOME=~" CXXFLAGS="-ffile-prefix-map=$HOME=~"
 cargo build --release
 A=airec.app/Contents
 rm -rf airec.app && mkdir -p $A/MacOS && cp target/release/airec $A/MacOS/
