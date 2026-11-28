@@ -193,3 +193,7 @@ git config core.hooksPath .githooks
 - [OpenAI Whisper](https://github.com/openai/whisper)（音声認識モデル）
 - [screencapturekit-rs](https://github.com/doom-fish/screencapturekit-rs)
 - [tray-icon](https://github.com/tauri-apps/tray-icon) と [tao](https://github.com/tauri-apps/tao)
+
+## ライセンス
+
+[Apache License 2.0](LICENSE)
